@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06080d">
+  <title>HUSTLERS — Think Beyond Infinity</title>
+  <style>
+    :root { --ink:#101216; --muted:#5c626c; --accent:#1264c4; --night:#fafafa; }
+    * { box-sizing:border-box; }
+    html { min-height:100%; background:var(--night); }
+    body { min-height:100vh; margin:0; overflow:hidden; color:var(--ink); font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background:radial-gradient(circle at 18% 13%,#eef5ff 0,transparent 32%),radial-gradient(circle at 82% 81%,#e8f2ff 0,transparent 30%),var(--night); }
+    .logo-watermark { position:fixed; z-index:0; pointer-events:none; overflow:hidden; width:min(64vw,720px); height:min(40vw,450px); left:50%; top:50%; transform:translate(-50%,-50%); opacity:.075; }
+    .logo-watermark img { display:block; width:100%; height:auto; transform:translateY(-14%); }
+    .page { position:relative; z-index:1; min-height:100vh; display:flex; flex-direction:column; padding:28px clamp(26px,6vw,96px) 38px; }
+    header { display:flex; align-items:center; justify-content:space-between; letter-spacing:.14em; text-transform:uppercase; font-size:11px; font-weight:700; }
+    .brand { display:flex; align-items:center; gap:14px; color:var(--ink); text-decoration:none; }
+    .mark { width:52px; height:52px; display:grid; place-items:center; overflow:hidden; border:1px solid rgba(16,18,22,.5); border-radius:50%; background:#fff; }
+    .mark img { width:100%; height:100%; object-fit:cover; }
+    .brand-wordmark { display:block; width:clamp(175px,20vw,255px); }
+    .brand-wordmark img { display:block; width:100%; height:auto; }
+    .menu { color:var(--muted); }
+    main { flex:1; display:grid; align-content:center; max-width:900px; padding:48px 0; }
+    .eyebrow { margin:0 0 20px; color:var(--accent); font-size:12px; font-weight:800; letter-spacing:.22em; text-transform:uppercase; }
+    .hero-logo, .tagline-logo { position:relative; overflow:hidden; margin:0; }
+    .hero-display { position:relative; width:min(88vw,760px); padding:16px 27px 18px; border:2px solid #101216; border-radius:3px; }
+    .hero-logo { width:min(80vw,700px); height:clamp(26px,5.5vw,55px); }
+    .hero-logo img, .tagline-logo img { position:absolute; left:0; display:block; width:100%; height:auto; }
+    .hero-logo img { top:0; transform:translateY(-69%); }
+    .tagline-logo { width:min(76vw,610px); height:clamp(34px,5.2vw,52px); }
+    .tagline-logo img { top:0; transform:translateY(-77.5%); }
+    .points { position:relative; display:inline-flex; width:max-content; align-items:center; gap:15px; margin-top:30px; padding:13px 25px 13px 13px; overflow:hidden; border:1px solid rgba(18,100,196,.52); border-radius:7px; color:var(--ink); background:linear-gradient(115deg,#fbfdff,#e4f0ff); box-shadow:0 14px 30px rgba(18,100,196,.14); }
+    .points-icon { position:relative; z-index:1; display:grid; width:40px; height:40px; place-items:center; border-radius:50%; color:#fff; background:linear-gradient(135deg,#3689e6,#0a4b9d); box-shadow:0 5px 12px rgba(18,100,196,.3); font-size:20px; }
+    .points-copy { display:grid; gap:4px; }
+    .points-copy { position:relative; z-index:1; }
+    .points-label { color:#315f90; font-size:9px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+    .points-value { color:#17120b; font-size:clamp(23px,3vw,31px); font-weight:900; letter-spacing:-.045em; line-height:1; }
+    .points-value small { margin-left:4px; color:#1264c4; font-size:10px; letter-spacing:.12em; vertical-align:middle; }
+    .leadership { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+    .leader-card { display:flex; min-width:min(100%,245px); align-items:center; gap:12px; padding:13px 17px; border:1px solid rgba(18,100,196,.38); border-radius:7px; background:linear-gradient(125deg,rgba(173,211,255,.35),rgba(255,255,255,.7)); box-shadow:0 8px 18px rgba(18,100,196,.1); }
+    .leader-symbol { display:grid; width:31px; height:31px; place-items:center; border-radius:50%; color:#fff; background:#0a4b9d; font-size:13px; }
+    .leader-role { display:block; margin-bottom:3px; color:#0a4b9d; font-size:9px; font-weight:900; letter-spacing:.16em; text-transform:uppercase; }
+    .leader-name { display:block; color:var(--ink); font-size:16px; font-weight:900; letter-spacing:.04em; }
+    .team { width:100vw; margin-top:34px; margin-left:calc(-1 * clamp(26px,6vw,96px)); }
+    .team-title { display:flex; align-items:center; gap:10px; margin:0 0 11px; padding:0 clamp(26px,6vw,96px); color:var(--muted); font-size:10px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+    .team-window { overflow:hidden; padding:12px 0; border:1px solid rgba(18,100,196,.4); border-radius:4px; background:rgba(255,255,255,.52); box-shadow:0 8px 18px rgba(18,100,196,.08); }
+    .team-track { display:flex; width:max-content; animation:team-scroll 28s linear 3.2s infinite; }
+    .team-list { display:flex; align-items:center; gap:30px; padding:0 24px; white-space:nowrap; }
+    .member { display:inline-flex; align-items:center; gap:8px; color:var(--accent); font-size:9px; font-weight:800; letter-spacing:.13em; text-transform:uppercase; }
+    .member span { color:var(--ink); font-size:13px; font-weight:800; letter-spacing:.06em; text-transform:none; }
+    .member::after { display:none; }
+    .member.leader { color:#0a4b9d; }
+    .member.leader span { color:#17120b; }
+    .member.leader::before { content:"✦"; color:#1264c4; font-size:11px; }
+    .member.leader::after { display:none; }
+    @keyframes team-scroll { to { transform:translateX(-50%); } }
+    .intro-logo { position:fixed; inset:0; z-index:5; display:grid; place-items:center; pointer-events:none; background:#fafafa; animation:intro-fade 3s ease forwards; }
+    .intro-logo img { width:min(78vw,780px); height:auto; animation:intro-pop 2.1s cubic-bezier(.2,.9,.2,1) both; }
+    @keyframes intro-pop { 0% { opacity:0; transform:scale(.28); } 58% { opacity:1; transform:scale(1.02); } 78% { opacity:1; transform:scale(1); } 100% { opacity:0; transform:scale(1.12); } }
+    @keyframes intro-fade { 0%,82% { opacity:1; visibility:visible; } 100% { opacity:0; visibility:hidden; } }
+    @media (prefers-reduced-motion:reduce) { .team-track { animation:none; } }
+    footer { display:flex; justify-content:space-between; gap:20px; align-items:end; color:rgba(16,18,22,.55); font-size:11px; letter-spacing:.14em; text-transform:uppercase; }
+    .scroll { display:flex; gap:9px; align-items:center; } .scroll i { width:29px; height:1px; display:inline-block; background:var(--accent); }
+    @media (max-width:550px) { .page { padding:24px 22px 28px; } .team { margin-left:-22px; } .menu { display:none; } footer { align-items:flex-start; flex-direction:column; } .logo-watermark { background-size:110vw; } }
+  </style>
+</head>
+<body>
+  <div class="logo-watermark" aria-hidden="true"><img src="Hustlers-logo-crisp.png" alt=""></div>
+  <div class="intro-logo" aria-hidden="true"><img src="Hustlers-logo-crisp.png" alt=""></div>
+  <div class="page">
+    <header>
+      <a class="brand" href="#home" aria-label="Hustlers home"><span class="mark"><img src="Hustlers-logo-crisp.png" alt="Hustlers logo"></span><span class="brand-wordmark"><img src="Hustlers-wordmark.png" alt="Hustlers"></span></a>
+    </header>
+    <main id="home">
+      <div class="hero-display">
+        <h1 class="hero-logo"><img src="Hustlers-logo-crisp.png" alt="HUSTLERS — Think Beyond Infinity"></h1>
+        <p class="tagline-logo"><img src="Hustlers-logo-crisp.png" alt="Think Beyond Infinity"></p>
+      </div>
+      <div class="points" aria-label="Total points received: 12,210">
+        <span class="points-icon" aria-hidden="true">✦</span>
+        <span class="points-copy"><span class="points-label">Total Points Received</span><span class="points-value">12,210 <small>PTS</small></span></span>
+      </div>
+      <section class="leadership" aria-label="Team leadership">
+        <div class="leader-card"><span class="leader-symbol" aria-hidden="true">★</span><span><span class="leader-role">Captain</span><span class="leader-name">Rosemol</span></span></div>
+        <div class="leader-card"><span class="leader-symbol" aria-hidden="true">✦</span><span><span class="leader-role">Vice Captain</span><span class="leader-name">Nicol</span></span></div>
+      </section>
+      <section class="team" aria-label="Hustlers team members">
+        <p class="team-title">Our Team Members</p>
+        <div class="team-window">
+          <div class="team-track">
+            <div class="team-list">
+              <span class="member leader">Captain <span>Rosemol</span></span><span class="member leader">Vice Captain <span>Nicol</span></span><span class="member">Team Member <span>Stefy</span></span><span class="member">Team Member <span>Sana</span></span><span class="member">Team Member <span>Sourabh</span></span><span class="member">Team Member <span>John</span></span><span class="member">Team Member <span>Rosewinn</span></span><span class="member">Team Member <span>Sooraj</span></span>
+            </div>
+            <div class="team-list" aria-hidden="true">
+              <span class="member leader">Captain <span>Rosemol</span></span><span class="member leader">Vice Captain <span>Nicol</span></span><span class="member">Team Member <span>Stefy</span></span><span class="member">Team Member <span>Sana</span></span><span class="member">Team Member <span>Sourabh</span></span><span class="member">Team Member <span>John</span></span><span class="member">Team Member <span>Rosewinn</span></span><span class="member">Team Member <span>Sooraj</span></span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
